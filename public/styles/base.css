@@ -1,0 +1,200 @@
+/* =========================================================
+   base.css — design tokens, reset, and theme variables
+   --------------------------------------------------------- */
+
+:root {
+  /* typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* radius & shadow */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.15);
+
+  /* animation */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur: 180ms;
+}
+
+/* ----- Light theme (default) ------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --bg:        #f7f8fa;
+  --bg-elev:   #ffffff;
+  --bg-raised: #ffffff;
+  --bg-inset:  #f1f3f7;
+  --border:    #e4e7ed;
+  --border-strong: #d0d4dc;
+
+  --text:        #1f2937;
+  --text-muted:  #5a6472;
+  --text-subtle: #8b94a3;
+  --text-inv:    #ffffff;
+
+  --primary:       #6366f1;       /* indigo-500 */
+  --primary-hover: #4f46e5;
+  --primary-soft:  rgba(99, 102, 241, 0.10);
+
+  --accent:        #0ea5e9;       /* sky-500 */
+  --success:       #10b981;
+  --warning:       #f59e0b;
+  --danger:        #ef4444;
+
+  --user-bubble:     linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --assistant-bubble: var(--bg-elev);
+  --bubble-border:   var(--border);
+
+  --scrollbar:      #c9cdd5;
+  --scrollbar-hov:  #a0a6b1;
+}
+
+/* ----- Dark theme ------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg:        #0d1117;
+  --bg-elev:   #161b22;
+  --bg-raised: #1c2330;
+  --bg-inset:  #0a0e13;
+  --border:    #2a3140;
+  --border-strong: #3a4253;
+
+  --text:        #e6edf3;
+  --text-muted:  #9ba4b1;
+  --text-subtle: #6b7486;
+  --text-inv:    #0d1117;
+
+  --primary:       #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-soft:  rgba(129, 140, 248, 0.14);
+
+  --accent:        #38bdf8;
+  --success:       #34d399;
+  --warning:       #fbbf24;
+  --danger:        #f87171;
+
+  --user-bubble:     linear-gradient(135deg, #7c7ff1 0%, #a78bfa 100%);
+  --assistant-bubble: #1c2330;
+  --bubble-border:   #2a3140;
+
+  --scrollbar:      #2f3844;
+  --scrollbar-hov:  #4a5465;
+}
+
+/* ----- Auto (prefer system) -------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --bg:        #0d1117;
+    --bg-elev:   #161b22;
+    --bg-raised: #1c2330;
+    --bg-inset:  #0a0e13;
+    --border:    #2a3140;
+    --border-strong: #3a4253;
+
+    --text:        #e6edf3;
+    --text-muted:  #9ba4b1;
+    --text-subtle: #6b7486;
+    --text-inv:    #0d1117;
+
+    --primary:       #818cf8;
+    --primary-hover: #a5b4fc;
+    --primary-soft:  rgba(129, 140, 248, 0.14);
+
+    --accent:        #38bdf8;
+    --success:       #34d399;
+    --warning:       #fbbf24;
+    --danger:        #f87171;
+
+    --user-bubble:     linear-gradient(135deg, #7c7ff1 0%, #a78bfa 100%);
+    --assistant-bubble: #1c2330;
+    --bubble-border:   #2a3140;
+
+    --scrollbar:      #2f3844;
+    --scrollbar-hov:  #4a5465;
+  }
+}
+
+/* -------- Global reset ------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-inset);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+pre code {
+  display: block;
+  padding: var(--sp-3);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+/* ---- Scrollbar styling ------------------------------------------------ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hov); }
+
+/* ---- Compact density override ---------------------------------------- */
+[data-density="compact"] {
+  font-size: 13px;
+}
+
+/* ---- Accessibility ---------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button { font-family: inherit; }
+input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}

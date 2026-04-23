@@ -1,0 +1,48 @@
+# =============================================================================
+# Paper · Idea · Memory — default configuration
+# =============================================================================
+# Copy this file to `config.yaml` to override defaults.
+# None of these values contain secrets; API keys live encrypted under
+# settings/providers.json.
+
+server:
+  host: 127.0.0.1
+  port: 3200
+  debug: false
+
+storage:
+  # Directory (relative to project root) that holds all knowledge entries,
+  # chat sessions, and raw uploads. Change this if you want a custom vault path.
+  root: knowledge-base
+
+settings:
+  # Directory that holds encrypted provider configs, UI preferences, presets.
+  root: settings
+
+# Built-in provider type defaults. Users create "connections" (instances)
+# of these types in the UI, with their own base_url / api_key / model list.
+provider_defaults:
+  openai:
+    base_url: https://api.openai.com/v1
+    default_model: gpt-4o-mini
+  deepseek:
+    base_url: https://api.deepseek.com/v1
+    default_model: deepseek-chat
+  anthropic:
+    base_url: https://api.anthropic.com/v1
+    default_model: claude-3-5-sonnet-latest
+    api_version: "2023-06-01"
+  google:
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    default_model: gemini-2.0-flash
+  agui:
+    base_url: http://knot.woa.com
+    default_model: deepseek-v3.1
+  custom_openai:
+    # e.g. local Ollama / LM Studio / any OpenAI-compatible endpoint
+    base_url: http://127.0.0.1:11434/v1
+    default_model: llama3.1
+
+ui:
+  # "dark" | "light" | "auto" — only used before the user saves a preference.
+  default_theme: auto

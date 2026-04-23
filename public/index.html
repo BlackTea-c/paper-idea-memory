@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧠 Paper · Idea · Memory</title>
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/chat.css" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@11/marked.min.js"></script>
+</head>
+<body>
+
+<!-- ============================== Topbar ============================== -->
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧠</span>
+    <div class="brand-text">
+      <div class="title">Paper · Idea · Memory</div>
+      <div class="subtitle">把 paper、灵感、笔记，汇成一座活的个人知识库</div>
+    </div>
+  </div>
+
+  <nav class="view-tabs" id="view-tabs">
+    <button class="view-tab active" data-view="chat">
+      <i class="fa-solid fa-comments"></i><span>对话</span>
+    </button>
+    <button class="view-tab" data-view="library" title="Phase 2 即将上线">
+      <i class="fa-solid fa-book-bookmark"></i><span>知识库</span>
+    </button>
+    <button class="view-tab" data-view="ideas" title="Phase 2 即将上线">
+      <i class="fa-solid fa-lightbulb"></i><span>灵感看板</span>
+    </button>
+  </nav>
+
+  <div class="actions">
+    <button class="icon-btn" id="btn-theme" title="切换主题">
+      <i class="fa-solid fa-circle-half-stroke"></i>
+    </button>
+    <button class="icon-btn" id="btn-connections" title="连接管理">
+      <i class="fa-solid fa-plug"></i>
+    </button>
+    <button class="icon-btn" id="btn-settings" title="偏好设置">
+      <i class="fa-solid fa-gear"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ============================ View: Chat ============================ -->
+<main class="chat-layout view-panel" id="view-chat">
+
+  <!-- Left: session list -->
+  <aside class="chat-sidebar">
+    <div class="sidebar-header">
+      <button class="btn primary block" id="btn-new-chat">
+        <i class="fa-solid fa-plus"></i> 新建会话
+      </button>
+    </div>
+    <div class="sidebar-section-title">最近会话</div>
+    <div class="session-list" id="session-list">
+      <div class="session-empty">还没有会话<br>点上方 <b>新建会话</b> 开始</div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="active-conn" id="active-conn">
+        <i class="fa-solid fa-plug-circle-xmark"></i>
+        <span>未配置连接</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Center: conversation -->
+  <section class="chat-main">
+    <div class="chat-top">
+      <div class="chat-title-wrap">
+        <input class="chat-title-input" id="chat-title-input"
+               placeholder="会话标题（自动保存）" value="" />
+      </div>
+      <div class="chat-controls">
+        <label class="inline-field">
+          <span>连接</span>
+          <select id="sel-connection"></select>
+        </label>
+        <label class="inline-field">
+          <span>模型</span>
+          <select id="sel-model"></select>
+        </label>
+        <label class="inline-field">
+          <span>预设</span>
+          <select id="sel-preset"></select>
+        </label>
+        <label class="inline-field slim">
+          <span>温度 <b id="lbl-temp">0.7</b></span>
+          <input id="inp-temp" type="range" min="0" max="1.5" step="0.05" value="0.7" />
+        </label>
+        <button class="icon-btn" id="btn-clear-chat" title="清空当前会话消息">
+          <i class="fa-solid fa-eraser"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-stream" id="chat-stream">
+      <div class="chat-empty" id="chat-empty">
+        <div class="chat-empty-icon">💬</div>
+        <div class="chat-empty-title">开始你的第一个问题</div>
+        <div class="chat-empty-tip">
+          先点右上角 <b><i class="fa-solid fa-plug"></i> 连接管理</b> 配一个 LLM，
+          然后就可以跟它聊 paper / idea / 任何东西。
+        </div>
+        <div class="chat-empty-samples">
+          <button class="chip" data-sample="帮我拆解一篇新论文的核心贡献，我给你摘要。">📄 Paper 快读</button>
+          <button class="chip" data-sample="我有一个 idea：[……]，请像严厉的审稿人一样挑毛病。">🧪 Idea 挑刺</button>
+          <button class="chip" data-sample="解释一下 diffusion model 里 score matching 的直觉含义。">📖 概念直觉</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-bar">
+      <textarea id="chat-input" rows="1"
+                placeholder="向模型提问...   Ctrl/⌘ + Enter 发送"></textarea>
+      <button class="btn primary send" id="btn-send">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- ========================= View: Library (stub) ========================= -->
+<main class="view-panel stub" id="view-library" style="display:none">
+  <div class="stub-wrap">
+    <div class="stub-icon">📚</div>
+    <h2>知识库视图</h2>
+    <p>Phase 2 即将上线：Paper / Idea / Note / Experiment / Reading-log / Concept 的分类卡片墙、
+      arXiv & PDF 导入、BibTeX 导出、标签和全文搜索。</p>
+    <p class="stub-hint">
+      后端 API 已就绪（<code>/api/items</code>），你可以直接往里写数据 —— 前端界面即将补完。
+    </p>
+  </div>
+</main>
+
+<!-- ========================= View: Ideas (stub) ========================= -->
+<main class="view-panel stub" id="view-ideas" style="display:none">
+  <div class="stub-wrap">
+    <div class="stub-icon">💡</div>
+    <h2>灵感看板</h2>
+    <p>Phase 2 即将上线：Idea 以看板状态（🌱 萌芽 → 🔍 调研中 → 🧪 验证中 → 📝 成文中 → ✅ 已产出）组织，
+      可拖拽流转，可与 Chat 双向联动。</p>
+  </div>
+</main>
+
+<!-- =========================== Connections Modal =========================== -->
+<div class="modal" id="modal-conn">
+  <div class="modal-card wide">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-plug"></i> 连接管理</h3>
+      <button class="close" data-close>&times;</button>
+    </div>
+    <div class="modal-body conn-body">
+      <div class="conn-left">
+        <div class="conn-left-title">
+          <span>我的连接</span>
+          <button class="btn ghost small" id="btn-new-conn">
+            <i class="fa-solid fa-plus"></i> 新建
+          </button>
+        </div>
+        <div class="conn-list" id="conn-list"></div>
+        <div class="conn-types" id="conn-types"></div>
+      </div>
+      <div class="conn-right">
+        <div class="conn-form" id="conn-form">
+          <div class="conn-form-placeholder">
+            选择左边某个连接进行编辑<br>
+            或点击 <b>新建</b>，选择一个协议类型来添加新的 LLM 连接。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================== Settings Modal =========================== -->
+<div class="modal" id="modal-settings">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-gear"></i> 偏好设置</h3>
+      <button class="close" data-close>&times;</button>
+    </div>
+    <div class="modal-body">
+      <label>主题</label>
+      <div class="radio-row" id="radio-theme">
+        <label><input type="radio" name="theme" value="auto" /> 跟随系统</label>
+        <label><input type="radio" name="theme" value="light" /> ☀ 白天</label>
+        <label><input type="radio" name="theme" value="dark" /> 🌙 夜间</label>
+      </div>
+
+      <label>密度</label>
+      <div class="radio-row" id="radio-density">
+        <label><input type="radio" name="density" value="comfortable" /> 舒适</label>
+        <label><input type="radio" name="density" value="compact" /> 紧凑</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn primary" data-close>好</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== Toast ============================== -->
+<div id="toast"></div>
+
+<!-- ============================== Scripts ============================== -->
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
